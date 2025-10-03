@@ -1,0 +1,50 @@
+[Unit]
+Description=USDC Mockup Backend - Noble Forwarding Registration Service
+Documentation=https://github.com/your-org/usdc-mockup-backend
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=usdc-backend
+Group=usdc-backend
+WorkingDirectory=/opt/usdc-mockup-backend
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=usdc-mockup-backend
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=NOBLE_LCD_BASE=https://noble-api.polkachu.com
+Environment=NOBLE_CHANNEL_ID=channel-136
+Environment=MIN_UUSDC_FOR_REG=20000
+Environment=CHECK_INTERVAL_MS=60000
+Environment=STALE_MS=86400000
+Environment=DATA_FILE=./data/tracked.json
+Environment=NOBLE_FALLBACK=noble1cp269jfpct0nsydctjzxrpu2dw4eughqn7w24j
+Environment=NOBLE_REG_GAS=125000
+Environment=NOBLE_REG_FEE=12500
+Environment=ZEROEX_API_KEY=your_0x_api_key_here
+Environment=ZEROEX_BASE_URL=https://api.0x.org/gasless
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/usdc-mockup-backend/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
